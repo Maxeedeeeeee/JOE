@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discover JOE - The Ultimate Experience</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles for a darker, game-like theme */
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #1a1a1a; /* Dark background */
+            color: #e0e0e0; /* Light text */
+            background-image: url('https://placehold.co/1920x1080/1a1a1a/e0e0e0?text=JOE+Background+Texture'); /* Placeholder for a subtle background texture */
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        /* Custom button styling for the navigation/play now buttons */
+        .game-button {
+            background: linear-gradient(to bottom, #ffcc00, #e6b800); /* Golden gradient */
+            border: 2px solid #b38f00; /* Darker gold border */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            transition: all 0.2s ease-in-out;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        .game-button:hover {
+            background: linear-gradient(to bottom, #e6b800, #cc9900);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+        }
+        .game-button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Styling for content boxes to mimic framed elements */
+        .content-box {
+            background-color: rgba(30, 30, 30, 0.9); /* Slightly transparent dark background */
+            border: 2px solid #4a4a4a; /* Dark gray border */
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Message box styling adapted for the new theme */
+        .message-box {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #2a2a2a; /* Darker background */
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            text-align: center;
+            max-width: 90%;
+            border: 3px solid #ffcc00; /* Golden border */
+            color: #e0e0e0;
+        }
+        .message-box button {
+            margin-top: 1.5rem;
+            padding: 0.85rem 2rem;
+            background-color: #ffcc00; /* Golden button */
+            color: #333; /* Dark text on button */
+            font-weight: bold;
+            border: none;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+        }
+        .message-box button:hover {
+            background-color: #e6b800; /* Darker gold */
+            transform: translateY(-1px);
+        }
+
+        /* Hero section background - placeholder for a game-like image */
+        .hero-background {
+            background-image: url('https://placehold.co/1920x400/333333/ffffff?text=Epic+JOE+Adventure'); /* Placeholder for a game scene */
+            background-size: cover;
+            background-position: center;
+            height: 400px; /* Fixed height for the hero image */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center p-4">
+
+    <!-- Top Bar / Header Section -->
+    <header class="w-full max-w-7xl relative z-10 py-4 px-6 md:px-8 flex flex-col md:flex-row items-center justify-between">
+        <div class="flex items-center mb-4 md:mb-0">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-white leading-tight drop-shadow-lg">
+                <span class="text-yellow-400">JOE</span>.NET
+            </h1>
+        </div>
+        <div class="flex items-center space-x-4">
+            <p class="text-lg text-gray-300 hidden md:block">JOIN <span class="font-bold text-yellow-300">34,000+</span> OTHER ONLINE PLAYERS!</p>
+            <button class="game-button text-xl font-bold py-3 px-8 rounded-lg">
+                PLAY NOW
+            </button>
+        </div>
+    </header>
+
+    <!-- Navigation Bar -->
+    <nav class="w-full max-w-7xl bg-gray-800 bg-opacity-80 rounded-xl shadow-lg mt-4 mb-8 p-2 flex justify-center flex-wrap gap-2 md:gap-4">
+        <a href="#" class="game-button text-base md:text-lg font-semibold py-2 px-4 rounded-md hover:text-white">Home</a>
+        <a href="#" class="game-button text-base md:text-lg font-semibold py-2 px-4 rounded-md hover:text-white">Games</a>
+        <a href="#" class="game-button text-base md:text-lg font-semibold py-2 px-4 rounded-md hover:text-white">Leaderboards</a>
+        <a href="#" class="game-button text-base md:text-lg font-semibold py-2 px-4 rounded-md hover:text-white">Forums</a>
+        <a href="#" class="game-button text-base md:text-lg font-semibold py-2 px-4 rounded-md hover:text-white">Wiki</a>
+        <a href="#" class="game-button text-base md:text-lg font-semibold py-2 px-4 rounded-md hover:text-white">Support</a>
+        <a href="#" class="game-button text-base md:text-lg font-semibold py-2 px-4 rounded-md hover:text-white">Store</a>
+        <button class="game-button text-base md:text-lg font-semibold py-2 px-4 rounded-md hover:text-white">
+            <svg class="w-5 h-5 inline-block" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"></path></svg>
+        </button>
+    </nav>
+
+    <!-- Hero Section with Play Now button -->
+    <div class="hero-background w-full max-w-7xl rounded-2xl overflow-hidden mb-8">
+        <div class="text-white text-center p-8 bg-black bg-opacity-40 rounded-xl">
+            <h2 class="text-5xl md:text-6xl font-extrabold mb-4 drop-shadow-lg">
+                Dive into the World of <span class="text-yellow-400">JOE</span>!
+            </h2>
+            <p class="text-xl md:text-2xl mb-8 max-w-2xl mx-auto drop-shadow-md">
+                Experience the feeling. Discover the truth. Unleash your inner JOE.
+            </p>
+            <button class="game-button text-2xl font-bold py-4 px-12 rounded-lg">
+                PLAY JOE NOW!
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content Section -->
+    <main class="w-full max-w-7xl content-box rounded-2xl p-8 md:p-12 mb-8">
+        <section class="mb-10 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-8">What is <span class="text-yellow-400">JOE</span>?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
+                <div class="bg-gray-700 p-6 rounded-xl shadow-inner border border-gray-600">
+                    <h3 class="text-xl font-semibold text-yellow-300 mb-3">The Spark of Adventure</h3>
+                    <p class="text-gray-300">
+                        <span class="font-bold text-yellow-200">JOE</span> is the thrill of embarking on a new quest,
+                        the excitement of uncharted territories waiting to be explored.
+                    </p>
+                </div>
+                <div class="bg-gray-700 p-6 rounded-xl shadow-inner border border-gray-600">
+                    <h3 class="text-xl font-semibold text-yellow-300 mb-3">The Unexpected Loot</h3>
+                    <p class="text-gray-300">
+                        <span class="font-bold text-yellow-200">JOE</span> is the delightful surprise of finding rare treasure
+                        after defeating a mighty foe, a reward for your courage.
+                    </p>
+                </div>
+                <div class="bg-gray-700 p-6 rounded-xl shadow-inner border border-gray-600">
+                    <h3 class="text-xl font-semibold text-yellow-300 mb-3">The Victory Celebration</h3>
+                    <p class="text-gray-300">
+                        <span class="font-bold text-yellow-200">JOE</span> is the triumphant feeling of achieving victory
+                        with your team, the cheers and camaraderie after a hard-fought battle.
+                    </p>
+                </div>
+                <div class="bg-gray-700 p-6 rounded-xl shadow-inner border border-gray-600">
+                    <h3 class="text-xl font-semibold text-yellow-300 mb-3">The Infinite Possibilities</h3>
+                    <p class="text-gray-300">
+                        <span class="font-bold text-yellow-200">JOE</span> is the vast, open world of endless possibilities,
+                        where every choice leads to a new adventure.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="text-center mt-10">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">Join the <span class="text-yellow-400">JOE</span> Community!</h2>
+            <p class="text-lg text-gray-300 mb-8 max-w-xl mx-auto">
+                Connect with fellow adventurers, share your epic tales, and forge new alliances in the world of JOE.
+            </p>
+            <button id="embraceJoeBtn" class="game-button text-xl font-bold py-4 px-10 rounded-full">
+                Explore the JOE Forums
+            </button>
+        </section>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="w-full max-w-7xl text-center py-6 text-gray-500">
+        <p>&copy; 2025 JOE.NET. All rights reserved. The adventure never ends.</p>
+    </footer>
+
+    <!-- Message Box for "Find Your JOE" button -->
+    <div id="messageBox" class="message-box">
+        <p class="text-xl font-semibold mb-4 text-yellow-300">Welcome, Adventurer!</p>
+        <p class="text-gray-300">
+            JOE isn't just a game, it's a journey. The real quest begins within you.
+            Prepare for epic challenges and unforgettable experiences!
+        </p>
+        <button onclick="document.getElementById('messageBox').style.display = 'none');">Begin Your Journey!</button>
+    </div>
+
+    <script>
+        // JavaScript for the "Explore the JOE Forums" button
+        document.getElementById('embraceJoeBtn').addEventListener('click', function() {
+            document.getElementById('messageBox').style.display = 'block';
+        });
+    </script>
+</body>
+</html>
